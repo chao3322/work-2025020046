@@ -32,7 +32,7 @@
 | 任务 3 | ROS1 Noetic 安装与验证 | ✅ |
 | 任务 4 | catkin 工作空间、功能包、talker/listener、rqt_graph | ✅ |
 | 任务 5 | Turtlesim 键盘控制、话题控制、画圆 | ✅ |
-| 附加题 | 多乌龟 launch + rqt_graph/rqt_plot | ➖ 未做（选做） |
+| 附加题 | 多乌龟 launch + rqt_graph/rqt_plot | ✅ 已完成（选做） |
 
 ---
 
@@ -389,14 +389,73 @@ if __name__ == '__main__':
 
 ![图19 Python 节点控制乌龟画圆](../imgs/task5-03-circle.png)
 
-#### 2.7 目录结构
+### 2.7 附加题：多乌龟 launch + 命名空间（选做）
+
+#### （1）launch 文件
+
+`beginner_tutorials/launch/two_turtles.launch`：
+
+```xml
+<launch>
+  <!-- 第一只：命名空间 sim1 -->
+  <group ns="sim1">
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim" output="screen"/>
+  </group>
+
+  <!-- 第二只：命名空间 sim2 -->
+  <group ns="sim2">
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim" output="screen"/>
+  </group>
+</launch>
+```
+
+`<group ns="...">` 会给组内所有节点加上命名空间前缀，两个同名的 `turtlesim` 节点因此不会冲突。
+
+启动：
+
+```bash
+roslaunch beginner_tutorials two_turtles.launch
+```
+
+![图20 两个 turtlesim 实例](../imgs/task6-01-launch.png)
+
+#### （2）命名空间与话题
+
+| 实例 | 命名空间 | 速度话题 |
+|---|---|---|
+| 第一只 | `sim1` | `/sim1/turtle1/cmd_vel` |
+| 第二只 | `sim2` | `/sim2/turtle1/cmd_vel` |
+
+只向 `/sim1/turtle1/cmd_vel` 发布：
+
+```bash
+rostopic pub -r 2 /sim1/turtle1/cmd_vel geometry_msgs/Twist \
+  '{linear: {x: 1.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}'
+```
+
+只有 sim1 的乌龟前进，sim2 保持静止；换成 `/sim2/...` 则相反 —— 说明命名空间实现了隔离，两只乌龟可以被单独控制。
+
+![图21 分别控制两只乌龟](../imgs/task6-02-two-cmd.png)
+
+#### （3）rqt_graph 与 rqt_plot
+
+`rqt_graph` 中可以看到两组「发布节点 → 速度话题 → turtlesim」的连接：
+
+![图22 多实例通信关系](../imgs/task6-03-rqt_graph.png)
+
+`rqt_plot` 订阅 `/sim1/turtle1/cmd_vel/linear/x`，曲线为恒定的 1.0：
+
+![图23 线速度指令曲线](../imgs/task6-04-rqt_plot.png)
+
+#### 2.8 目录结构
 
 ```
 week2/
 ├── code/
 │   ├── task1_linux/     
 │   ├── task2_python/    
-│   └── task4_ros/       
+│   ├── task4_ros/       
+│   └── task6_launch/    # 附加题 launch 文件
 ├── doc/
 │   └── team_晁宇阳_week2_draft.md
 └── imgs/ 
@@ -472,6 +531,10 @@ week2/
 
 `/turtle1/cmd_vel`（`geometry_msgs/Twist`）是控制接口，线速度与角速度的组合决定运动轨迹；`/turtle1/pose` 提供位置与朝向反馈。用 Python 周期发布速度指令，就能实现自动控制（如画圆）。
 
+**（6）launch 文件与命名空间**
+
+`roslaunch` 用一个 XML 文件描述要启动的多个节点及其参数，比逐个 `rosrun` 更适合系统级启动。`<group ns="sim1">` 给组内节点统一加命名空间，节点名和话题名都会带上 `sim1/` 前缀，从而让两个同类型节点（两只乌龟）互不干扰；这也是多机器人系统中隔离同名资源的常用手段。
+
 ### 4.2 心得
 
 1. **报错要看上下文**：`CMakeLists.txt:70` 看起来像自己文件的问题，实际是软链接把系统模板写坏了 —— 学会用 `grep -rn`、`nl -ba` 定位真实位置，比反复重试有效。
@@ -504,7 +567,11 @@ week2/
 | 17 | `../imgs/task5-01-teleop.png` | 键盘控制 |
 | 18 | `../imgs/task5-02-cmdvel.png` | rostopic pub 控制 |
 | 19 | `../imgs/task5-03-circle.png` | 画圆 |
+| 20 | `../imgs/task6-01-launch.png` | 附加题：两个 turtlesim 实例 |
+| 21 | `../imgs/task6-02-two-cmd.png` | 附加题：分别控制 |
+| 22 | `../imgs/task6-03-rqt_graph.png` | 附加题：rqt_graph |
+| 23 | `../imgs/task6-04-rqt_plot.png` | 附加题：rqt_plot 曲线 |
 
 ## 附录 B：附加题说明
 
-本次未完成附加题（多乌龟 launch + rqt_graph/rqt_plot）。任务 5 全程只使用一个 turtlesim 实例，符合必做任务要求。
+附加题已完成：使用一个 launch 文件启动两个 turtlesim 实例，分别置于 `sim1`、`sim2` 命名空间下，速度话题相应变为 `/sim1/turtle1/cmd_vel` 与 `/sim2/turtle1/cmd_vel`。通过向不同话题发布 `geometry_msgs/Twist`，验证了两只乌龟可以被单独控制；并用 `rqt_graph` 查看通信关系、`rqt_plot` 查看线速度指令曲线（恒为 1.0）。launch 文件见 `code/task6_launch/two_turtles.launch`。
