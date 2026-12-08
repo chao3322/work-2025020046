@@ -47,7 +47,7 @@
 | Python | 3.8.10 |
 | ROS | ROS1 Noetic（`ros-noetic-desktop-full`） |
 | 工作空间 | `~/catkin_ws`，功能包 `beginner_tutorials` |
-| 实验目录 | `~/week2`（task1_linux / task2_python / imgs） |
+| 实验目录 | `~/week2` |
 
 ---
 
@@ -391,31 +391,15 @@ if __name__ == '__main__':
 
 #### 2.7 目录结构
 
-```text
+```
 week2/
-├── code/                        # 代码
-│   ├── task1_linux/             # 任务1：文件操作练习
-│   │   ├── demo/
-│   │   │   ├── a.txt
-│   │   │   ├── b_copy.txt
-│   │   │   ├── x.txt
-│   │   │   └── y.txt
-│   │   └── z.txt
-│   ├── task2_python/            # 任务2：Python 脚本
-│   │   ├── hello.py
-│   │   └── sum.py
-│   └── task4_ros/               # 任务4、5：ROS 源码
-│       ├── hello_ros.py
-│       ├── talker.py
-│       ├── listener.py
-│       ├── draw_circle.py
-│       └── CMakeLists.txt
-├── doc/                         # 实验报告
+├── code/
+│   ├── task1_linux/     
+│   ├── task2_python/    
+│   └── task4_ros/       
+├── doc/
 │   └── team_晁宇阳_week2_draft.md
-└── imgs/                        # 全部截图（19 张）
-    ├── task1-01-file.png ~ task3-03-rosnode.png
-    ├── task4-01-catkin_make.png ~ task4-07-rqt_graph.png
-    └── task5-01-teleop.png ~ task5-03-circle.png
+└── imgs/ 
 ```
 
 ---
@@ -455,11 +439,6 @@ week2/
 - **原因**：文件只在编辑器缓冲区中，未真正保存到磁盘（或保存到了别的目录）。
 - **解决**：确认标签页无小圆点（`Ctrl + S`），并用 `find ~ -name "hello.py"` 定位实际路径。
 
-### 问题 6：turtlesim 里出现多只乌龟重叠
-
-- **现象**：窗口中出现多个乌龟叠在一起，像「三个头」。
-- **原因**：多次启动 `turtlesim_node` 或此前调用过 `spawn` 服务。
-- **解决**：关闭多余实例，`pkill -f turtlesim_node` 后只启动一个；`rosservice call /clear` 清理轨迹；`rosservice call /reset` 复位。
 
 ---
 
@@ -506,25 +485,25 @@ week2/
 
 | 编号 | 文件名 | 内容 |
 |---|---|---|
-| 1 | `imgs/task1-01-file.png` | 文件创建/移动/删除 |
-| 2 | `imgs/task1-02-grep.png` | `grep -rn` 搜索 |
-| 3 | `imgs/task1-03-apt.png` | apt 安装 + dpkg 验证 |
-| 4 | `imgs/task1-04-ps.png` | ps 与 kill |
-| 5 | `imgs/task2-01-hello.png` | hello.py 运行 |
-| 6 | `imgs/task2-02-sum.png` | sum.py 两组输入输出 |
-| 7 | `imgs/task3-01-env.png` | ROS 环境变量 |
-| 8 | `imgs/task3-02-roscore.png` | roscore |
-| 9 | `imgs/task3-03-rosnode.png` | rosnode list |
-| 10 | `imgs/task4-01-catkin_make.png` | catkin_make |
-| 11 | `imgs/task4-02-package.png` | 功能包创建 |
-| 12 | `imgs/task4-03-hello.png` | hello_ros.py |
-| 13 | `imgs/task4-04-cmakelists.png` | CMakeLists 新增 |
-| 14 | `imgs/task4-05-talker.png` | talker 输出 |
-| 15 | `imgs/task4-06-listener.png` | listener 输出 |
-| 16 | `imgs/task4-07-rqt_graph.png` | rqt_graph |
-| 17 | `imgs/task5-01-teleop.png` | 键盘控制 |
-| 18 | `imgs/task5-02-cmdvel.png` | rostopic pub 控制 |
-| 19 | `imgs/task5-03-circle.png` | 画圆 |
+| 1 | `../imgs/task1-01-file.png` | 文件创建/移动/删除 |
+| 2 | `../imgs/task1-02-grep.png` | `grep -rn` 搜索 |
+| 3 | `../imgs/task1-03-apt.png` | apt 安装 + dpkg 验证 |
+| 4 | `../imgs/task1-04-ps.png` | ps 与 kill |
+| 5 | `../imgs/task2-01-hello.png` | hello.py 运行 |
+| 6 | `../imgs/task2-02-sum.png` | sum.py 两组输入输出 |
+| 7 | `../imgs/task3-01-env.png` | ROS 环境变量 |
+| 8 | `../imgs/task3-02-roscore.png` | roscore |
+| 9 | `../imgs/task3-03-rosnode.png` | rosnode list |
+| 10 | `../imgs/task4-01-catkin_make.png` | catkin_make |
+| 11 | `../imgs/task4-02-package.png` | 功能包创建 |
+| 12 | `../imgs/task4-03-hello.png` | hello_ros.py |
+| 13 | `../imgs/task4-04-cmakelists.png` | CMakeLists 新增 |
+| 14 | `../imgs/task4-05-talker.png` | talker 输出 |
+| 15 | `../imgs/task4-06-listener.png` | listener 输出 |
+| 16 | `../imgs/task4-07-rqt_graph.png` | rqt_graph |
+| 17 | `../imgs/task5-01-teleop.png` | 键盘控制 |
+| 18 | `../imgs/task5-02-cmdvel.png` | rostopic pub 控制 |
+| 19 | `../imgs/task5-03-circle.png` | 画圆 |
 
 ## 附录 B：附加题说明
 
