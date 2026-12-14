@@ -1,0 +1,17 @@
+<launch>
+  <!-- 雷达：车体前方 0.15m、高度 0.20m -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_laser"
+        args="0.15 0 0.20 0 0 0 base_link laser" />
+
+  <!-- IMU：车体中心、高度 0.10m -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_imu"
+        args="0 0 0.10 0 0 0 base_link imu_link" />
+
+  <!-- 相机：沿 X 前移 0.20m、沿 Z 上移 0.30m，方向与车体一致 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="base_to_camera"
+        args="0.20 0 0.30 0 0 0 base_link camera_link" />
+
+  <!-- 相机光学坐标系：REP 103，z 向前、x 向右、y 向下 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_optical"
+        args="0 0 0 -1.5708 0 -1.5708 camera_link camera_optical_frame" />
+</launch>
