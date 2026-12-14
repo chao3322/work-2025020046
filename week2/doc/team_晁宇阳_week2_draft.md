@@ -32,7 +32,7 @@
 | 任务 3 | ROS1 Noetic 安装与验证 | ✅ |
 | 任务 4 | catkin 工作空间、功能包、talker/listener、rqt_graph | ✅ |
 | 任务 5 | Turtlesim 键盘控制、话题控制、画圆 | ✅ |
-| 附加题 | 多乌龟 launch + rqt_graph/rqt_plot | ✅ 已完成（选做） |
+| 附加题 | 多乌龟 launch + rqt_graph/rqt_plot | ✅ |
 
 ---
 
