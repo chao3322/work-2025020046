@@ -1,0 +1,18 @@
+# Copy of the Week 4 single-point file with two more valid points added.
+# Map id / bounds are read from inputs/week4/site.yaml (site_a, classroom target).
+# This three-point copy is for offline logic tests only; the real field test
+# uses inputs/field/p3_map.yaml and week5_stop.bag.
+frame: map
+points:
+  - name: wp1
+    x: 3.0
+    y: 3.0
+    yaw: 29.05
+  - name: wp2
+    x: 6.5
+    y: 2.5
+    yaw: 120.0
+  - name: wp3
+    x: 1.5
+    y: 5.5
+    yaw: -45.0

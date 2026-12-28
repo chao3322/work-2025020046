@@ -1,0 +1,6 @@
+pos_tol: 0.35
+v_lin_max: 0.03
+w_max: 0.02
+confirm_s: 2.0
+max_gap_s: 0.2
+pose_max_age_s: 0.5

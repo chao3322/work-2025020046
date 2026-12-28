@@ -1,0 +1,172 @@
+{
+  "t0_ns": 1797392856671164724,
+  "frames": {
+    "odom": {
+      "frame_id": "odom",
+      "child_frame_id": "base_link",
+      "linear_unit": "m/s",
+      "angular_unit": "rad/s"
+    },
+    "amcl_pose": {
+      "frame_id": "map",
+      "n": 30,
+      "span_s": [
+        -12.28,
+        69.071
+      ]
+    },
+    "map_odom_tf": {
+      "parent": "map",
+      "child": "odom",
+      "n": 806,
+      "span_s": [
+        0.912,
+        81.363
+      ]
+    },
+    "images": {
+      "frame_id": "color0",
+      "width": 640,
+      "height": 480,
+      "encoding": "bgr8",
+      "n": 798,
+      "span_s": [
+        0.083,
+        80.437
+      ]
+    }
+  },
+  "ranges_s": {
+    "odom": [
+      0.0,
+      80.487
+    ],
+    "images": [
+      0.083,
+      80.437
+    ]
+  },
+  "gaps": {
+    "odom": {
+      "n": 7667,
+      "dt_min": 0.006929,
+      "dt_median": 0.010492,
+      "dt_max": 0.014091
+    },
+    "map_odom_tf": {
+      "n": 806,
+      "dt_min": 0.098413,
+      "dt_median": 0.099965,
+      "dt_max": 0.101315
+    },
+    "images": {
+      "n": 798,
+      "dt_min": 0.075261,
+      "dt_median": 0.100678,
+      "dt_max": 0.124599
+    }
+  },
+  "static_segments": [
+    {
+      "start_s": 0.0,
+      "end_s": 7.223,
+      "dur_s": 7.223,
+      "n": 641,
+      "v_max": 0.018,
+      "v_p99": 0.0,
+      "v_median": 0.0,
+      "w_max": 0.00331,
+      "w_p99": 0.00052
+    },
+    {
+      "start_s": 40.094,
+      "end_s": 59.958,
+      "dur_s": 19.864,
+      "n": 1845,
+      "v_max": 0.017,
+      "v_p99": 0.0,
+      "v_median": 0.0,
+      "w_max": 0.00488,
+      "w_p99": 0.0
+    },
+    {
+      "start_s": 70.227,
+      "end_s": 80.487,
+      "dur_s": 10.26,
+      "n": 930,
+      "v_max": 0.0,
+      "v_p99": 0.0,
+      "v_median": 0.0,
+      "w_max": 0.0,
+      "w_p99": 0.0
+    }
+  ],
+  "moving_segments": [
+    [
+      7.307,
+      36.462
+    ],
+    [
+      36.504,
+      37.124
+    ],
+    [
+      39.108,
+      39.559
+    ],
+    [
+      60.41,
+      70.216
+    ]
+  ],
+  "creep_segments": [
+    {
+      "start_s": 37.103,
+      "end_s": 37.638,
+      "dur_s": 0.535,
+      "n": 52,
+      "v_max": 0.059,
+      "v_p99": 0.059,
+      "v_median": 0.026,
+      "w_max": 0.09036,
+      "w_p99": 0.09036
+    },
+    {
+      "start_s": 39.801,
+      "end_s": 40.115,
+      "dur_s": 0.315,
+      "n": 31,
+      "v_max": 0.059,
+      "v_p99": 0.059,
+      "v_median": 0.049,
+      "w_max": 0.00977,
+      "w_p99": 0.00855
+    },
+    {
+      "start_s": 59.79,
+      "end_s": 60.495,
+      "dur_s": 0.704,
+      "n": 68,
+      "v_max": 0.06,
+      "v_p99": 0.058,
+      "v_median": 0.025,
+      "w_max": 0.00663,
+      "w_p99": 0.00663
+    }
+  ],
+  "chosen": {
+    "pos_tol": 0.35,
+    "v_lin_max": 0.03,
+    "w_max": 0.02,
+    "confirm_s": 2.0,
+    "max_gap_s": 0.2,
+    "pose_max_age_s": 0.5
+  },
+  "basis": {
+    "v_lin_max": "static inner max is 0.017 m/s (first stop 0.008, last stop 0.000); 0.03 is ~1.8x the largest static noise and below the observed creep/approach speeds (0.046-0.085 m/s)",
+    "w_max": "static inner max |wz| is 0.0049 rad/s; 0.02 is 4x, while turning/creep shows 0.05-0.38 rad/s",
+    "confirm_s": "task requires 2.0 s continuous; message time differences are used",
+    "max_gap_s": "odom dt is 6.9-14.1 ms and map->odom dt is 98-101 ms; 0.2 s accepts one lost 10 Hz localization step and rejects the 0.5 s test gap",
+    "pose_max_age_s": "map->odom arrives every ~0.1 s; 0.5 s is 5 steps, still far below the 20 s stop"
+  }
+}

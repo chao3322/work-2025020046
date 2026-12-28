@@ -1,0 +1,9 @@
+# Field single-point target from the Week 5 task sheet.
+# Used only for the offline field test on week5_stop.bag (manual driving).
+map_id: p3_map
+frame: map
+points:
+  - name: week5_stop_01
+    x: -5.322054696
+    y: 12.450762265
+    yaw: 89.353505

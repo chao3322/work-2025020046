@@ -1,0 +1,32 @@
+{
+  "thresholds": {
+    "pos_tol": 0.35,
+    "v_lin_max": 0.03,
+    "w_max": 0.02,
+    "confirm_s": 2.0,
+    "max_gap_s": 0.2,
+    "pose_max_age_s": 0.5
+  },
+  "goal": {
+    "name": "week5_stop_01",
+    "x": -5.322054696,
+    "y": 12.450762265,
+    "map_id": "p3_map"
+  },
+  "dispatch_ns": 1797392856671164724,
+  "success_ns": 1797392893371164724,
+  "success_rel_s": 36.7,
+  "success_source": "offline_manual_marker",
+  "t0_ns": 1797392856671164724,
+  "confirmed": true,
+  "confirm_ns": 1797392898750376132,
+  "confirm_rel_s": 42.079211,
+  "timing_start_ns": 1797392896744607114,
+  "timing_start_rel_s": 40.073442,
+  "data": {
+    "odom_messages": 7667,
+    "map_odom_tf_messages": 806,
+    "odom_start_ns": 1797392856671164724,
+    "odom_end_ns": 1797392937157801675
+  }
+}

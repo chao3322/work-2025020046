@@ -1,0 +1,16 @@
+scenario,change,expected,actual,confirm_count,confirm_rel_s,note
+task1_abc,"A success at 1 s, switch to B at 2 s, late A at 3 s, B 1.4 s stop, switch to C at 6 s, C stop 6.2-8.5 s",late A ignored; B not confirmed; C confirmed once,CONFIRMED,1,8.2,late A result accepted=False reason=old_run_or_other_goal
+task1_bad_events,"success events: old run id, other goal id, status=2",all rejected; no confirmation,not confirmed,0,,"reasons=['old_run_or_other_goal', 'old_run_or_other_goal', 'status_not_success']"
+task1_no_success,no success event,no confirmation (success_missing),not confirmed,0,,
+task1_boundary_exact,position error 0.3500 m,confirmed,CONFIRMED,1,2.2,
+task1_boundary_over,position error 0.3501 m,not confirmed,not confirmed,0,,
+task3_normal,unchanged real stream 36.7-50 s,confirmed once (same as real run),CONFIRMED,1,42.079211,
+task3_after_confirm,unchanged real stream 36.7-80.4 s,still exactly one confirmation after later messages/restart,CONFIRMED,1,42.079211,
+task3_position_out,add +0.40 m to planar error in every sample,not confirmed (out_of_tolerance),not confirmed,0,,
+task3_speed_interrupt,record at 40.95-41.05 s changed to v=0.10,timing reset; confirmation must re-accumulate 2 s,CONFIRMED,1,43.055194,
+task3_gap,remove samples between 41.0 and 41.5 s (gap 0.5 s),timing reset at gap; confirmation re-accumulates 2 s,CONFIRMED,1,43.51712,
+task3_two_far_records,only two stopped samples at 1.0 s and 4.0 s,no confirmation (gap > 0.2 s),not confirmed,0,,
+task3_duplicate,duplicate the sample nearest 41.0 s,duplicate timestamp rejected; timing restarts; still one confirmation,CONFIRMED,1,43.013106,
+task3_reverse,after 41.0 s re-feed a record with time 40.5 s,reverse time rejected; timing restarts; still one confirmation,CONFIRMED,1,43.013106,
+task3_old_goal_after_confirm,inject success event for old run/goal at 45 s,ignored; still exactly one confirmation,CONFIRMED,1,42.079211,reason=old_run_or_other_goal
+task3_creep_vs_stop,"creep v=0.05 m/s for 2.8 s, then stop at 3.1 s",no confirmation during creep; confirmed 2 s after stop starts,CONFIRMED,1,5.1,

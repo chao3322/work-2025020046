@@ -1,0 +1,14 @@
+{
+  "site": "C:\\Users\\86186\\Documents\\deepseek-harness\\default-workspace\\_wk5\\week5run\\inputs\\week4\\site.yaml",
+  "waypoints": "C:\\Users\\86186\\Documents\\deepseek-harness\\default-workspace\\_wk5\\week5run\\inputs\\week4_3pt\\waypoints.yaml",
+  "map_id": "site_a",
+  "frame": "map",
+  "count": 3,
+  "order": [
+    "wp1",
+    "wp2",
+    "wp3"
+  ],
+  "errors": [],
+  "pass": true
+}

@@ -1,0 +1,10 @@
+{
+  "max_gap_s": 0.6,
+  "confirmed": true,
+  "confirm_rel_s": 42.079211,
+  "timing_start_rel_s": 40.073442,
+  "gap_removed_s": [
+    41.0,
+    41.5
+  ]
+}

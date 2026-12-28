@@ -1,0 +1,16 @@
+# Deliberately invalid copy used by the task 1 validator tests:
+# duplicate name, out-of-bounds coordinate, yaw outside [-180, 180].
+frame: map
+points:
+  - name: wp1
+    x: 3.0
+    y: 3.0
+    yaw: 29.05
+  - name: wp1
+    x: 12.0
+    y: 3.0
+    yaw: 200.0
+  - name: wp3
+    x: 1.5
+    y: 5.5
+    yaw: -45.0

@@ -1,0 +1,9 @@
+map_id: site_a
+bounds:
+  xmin: 0.0
+  xmax: 10.0
+  ymin: 0.0
+  ymax: 8.0
+device:
+  x: 7.5
+  y: 5.5

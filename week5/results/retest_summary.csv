@@ -1,0 +1,3 @@
+stage,max_gap_s,confirmed,timing_start_rel_s,confirm_rel_s
+before,0.2,True,41.512237,43.51712
+after,0.6,True,40.073442,42.079211

@@ -1,0 +1,18 @@
+{
+  "site": "C:\\Users\\86186\\Documents\\deepseek-harness\\default-workspace\\_wk5\\week5run\\inputs\\week4\\site.yaml",
+  "waypoints": "C:\\Users\\86186\\Documents\\deepseek-harness\\default-workspace\\_wk5\\week5run\\inputs\\week4_3pt\\waypoints_bad.yaml",
+  "map_id": "site_a",
+  "frame": "map",
+  "count": 3,
+  "order": [
+    "wp1",
+    "wp1",
+    "wp3"
+  ],
+  "errors": [
+    "points[1]: duplicate name 'wp1'",
+    "points[1].yaw: 200.0 outside [-180, 180]",
+    "points[1]: (12.0, 3.0) outside bounds"
+  ],
+  "pass": false
+}

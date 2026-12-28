@@ -1,0 +1,15 @@
+{
+  "map_id": "p3_map",
+  "map_id_expected": "p3_map",
+  "map_id_ok": true,
+  "frame": "map",
+  "frame_ok": true,
+  "name": "week5_stop_01",
+  "name_expected": "week5_stop_01",
+  "name_ok": true,
+  "x_ok": true,
+  "y_ok": true,
+  "yaw": 89.353505,
+  "yaw_expected": 89.353505,
+  "yaw_ok": true
+}

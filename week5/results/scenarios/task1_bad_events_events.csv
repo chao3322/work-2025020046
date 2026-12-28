@@ -1,0 +1,5 @@
+kind,run_id,goal_id,point,map_id,t_ns,source,accepted,reason
+dispatch,r2,g1,wp1,site_a,1000000000000,synth_dispatch,,
+success,,,,,1000500000000,synth_success,False,old_run_or_other_goal
+success,,,,,1000600000000,synth_success,False,old_run_or_other_goal
+success,,,,,1000700000000,synth_success,False,status_not_success
