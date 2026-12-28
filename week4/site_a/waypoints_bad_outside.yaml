@@ -1,0 +1,6 @@
+frame: map
+points:
+- name: wp1
+  x: 12.0
+  y: 3.0
+  yaw: 29.05
